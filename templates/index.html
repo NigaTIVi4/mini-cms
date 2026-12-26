@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Главная</h1>
+{% for b in blocks %}
+  <section class="block">
+    <h2>{{ b.title }}</h2>
+    {% if b.image %}
+      <img class="block-img" src="{{ url_for('static', filename='uploads/' ~ b.image) }}" alt="{{ b.title }}">
+    {% endif %}
+    <div class="block-text">{{ b.content }}</div>
+  </section>
+{% else %}
+  <p>Контента пока нет. Админ добавит его через админку.</p>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Редактировать блок</h1>
+<form method="post" enctype="multipart/form-data">
+  <input name="title" value="{{ block.title }}" placeholder="Заголовок" required>
+  <textarea name="content" placeholder="Текст блока" required>{{ block.content }}</textarea>
+  <input name="position" type="number" value="{{ block.position }}" placeholder="Позиция">
+  <label>
+    Картинка:
+    <input name="image" type="file" accept="image/*">
+  </label>
+  {% if block.image %}
+    <div>
+      <img class="block-img small" src="{{ url_for('static', filename='uploads/' ~ block.image) }}" alt="">
+      <label><input type="checkbox" name="remove_image"> Удалить картинку</label>
+    </div>
+  {% endif %}
+  <button>Сохранить</button>
+</form>
+<a href="{{ url_for('admin') }}">← Назад в админку</a>
+{% endblock %}

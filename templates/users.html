@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Пользователи</h1>
+
+<table class="users">
+  <thead>
+    <tr><th>ID</th><th>Логин</th><th>Роль</th><th>Действия</th></tr>
+  </thead>
+  <tbody>
+  {% for u in users %}
+    <tr>
+      <td>{{ u.id }}</td>
+      <td>{{ u.username }}</td>
+      <td>{{ "Админ" if u.is_admin else "Пользователь" }}</td>
+      <td>
+        <form method="post" style="display:inline">
+          <input type="hidden" name="user_id" value="{{ u.id }}">
+          <input type="hidden" name="action" value="toggle_admin">
+          <button>{{ "Снять админа" if u.is_admin else "Сделать админом" }}</button>
+        </form>
+        <form method="post" style="display:inline">
+          <input type="hidden" name="user_id" value="{{ u.id }}">
+          <input type="hidden" name="action" value="reset_password">
+          <input name="new_password" placeholder="Новый пароль" required>
+          <button>Сменить пароль</button>
+        </form>
+        <form method="post" style="display:inline">
+          <input type="hidden" name="user_id" value="{{ u.id }}">
+          <input type="hidden" name="action" value="delete">
+          <button onclick="return confirm('Удалить пользователя?')">Удалить</button>
+        </form>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+<a href="{{ url_for('admin') }}">← Назад в админку</a>
+{% endblock %}
